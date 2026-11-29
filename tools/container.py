@@ -18,6 +18,17 @@ logger = logging.getLogger("healops.container")
 SERVICES_REGISTRY_FILE = os.path.join(settings.DATA_DIR, "services_registry.json")
 
 
+def _resolve_log_path(log_path: str | None) -> str | None:
+    """Resolve registry log paths cleanly regardless of host checkout location."""
+    if not log_path:
+        return None
+    if os.path.isabs(log_path) and os.path.exists(os.path.dirname(log_path)):
+        return log_path
+    resolved = os.path.join(settings.DATA_DIR, "logs", os.path.basename(log_path))
+    os.makedirs(os.path.dirname(resolved), exist_ok=True)
+    return resolved
+
+
 def _is_docker_available() -> bool:
     """Check if docker daemon is reachable."""
     try:
@@ -160,7 +171,7 @@ def inspect_service_logs(service_name: str, lines: int = 50) -> str:
     # Read from local registry log file
     registry = _get_local_services_registry()
     if service_name in registry:
-        log_path = registry[service_name].get("logs_file")
+        log_path = _resolve_log_path(registry[service_name].get("logs_file"))
         if log_path and os.path.exists(log_path):
             with open(log_path, "r", encoding="utf-8") as f:
                 all_lines = f.readlines()
@@ -203,7 +214,7 @@ def restart_service(service_name: str) -> str:
             json.dump(registry, f, indent=2)
 
         # Append restart event to log
-        log_path = registry[service_name].get("logs_file")
+        log_path = _resolve_log_path(registry[service_name].get("logs_file"))
         if log_path:
             with open(log_path, "a", encoding="utf-8") as f:
                 f.write(f"\n[SYSTEM NOTICE] Service '{service_name}' restarted by HealOps Auto-Remediation.\n")

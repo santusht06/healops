@@ -1,6 +1,5 @@
 # 🛡️ HealOps — Autonomous SRE & Incident Auto-Remediation Agent
 
-![AI Maintained](https://img.shields.io/badge/readme-AI%20maintained-blue)
 ### *Self-Healing Cloud Infrastructure Powered by AWS Strands Agents SDK & Cedar Guardrails*
 
 [![Framework: AWS Strands SDK](https://img.shields.io/badge/Framework-AWS%20Strands%20SDK%20v1.55-232F3E?style=for-the-badge&logo=amazon-aws)](https://strandsagents.com)
@@ -127,7 +126,8 @@ When an incident is resolved, HealOps automatically records a structured post-mo
 ### 1. Environment Setup
 ```bash
 # Clone & navigate to repository
-cd /Users/santushtkotai/Desktop/healops
+git clone https://github.com/santusht06/healops.git
+cd healops
 
 # Activate the pre-configured virtual environment
 source .venv/bin/activate
