@@ -83,6 +83,8 @@ flowchart TB
 ### 1. AWS Strands Agents SDK Core
 - Uses official AWS open-source agent framework (`strands-agents`).
 - Features a **Multi-Model Brain Factory**: natively supports Amazon Bedrock (Claude 3.5 Sonnet / Haiku), Google Gemini 2.5 Flash, OpenAI GPT-4o, Anthropic Claude, and local Ollama.
+- Persistent session memory powered by `strands-redis-session-manager` with graceful local disk fallback.
+
 ### 2. Comprehensive SRE Diagnostic & Remediation Tools
 HealOps provides 9 production-grade SRE tools registered directly into the Strands Agent:
 1. `get_system_telemetry`: Real-time CPU, RAM, Disk, Load averages via `psutil`.
@@ -126,7 +128,7 @@ When an incident is resolved, HealOps automatically records a structured post-mo
 ### 1. Environment Setup
 ```bash
 # Clone & navigate to repository
-git clone https://github.com/santusht06/healops.git
+git clone [https://github.com/santusht06/healops.git](https://github.com/santusht06/healops.git)
 cd healops
 
 # Activate the pre-configured virtual environment
